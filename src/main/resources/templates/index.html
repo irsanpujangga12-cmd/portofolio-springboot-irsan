@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${profile.nama} + ' | Portofolio'">Irsan Pujangga | Portofolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<div class="floating-nav-wrap">
+    <nav class="floating-nav" id="floatingNav" aria-label="Navigasi utama">
+        <span class="nav-active-bg" id="navActiveBg"></span>
+        <svg class="nav-mascot" id="navMascot" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M16 4C9.5 4 5 8.8 5 15.2C5 20 7.6 24 11.5 26C13 26.8 14.5 27 16 27C17.5 27 19 26.8 20.5 26C24.4 24 27 20 27 15.2C27 8.8 22.5 4 16 4Z" fill="#FFFFFF"/>
+            <circle cx="12" cy="14.5" r="2.2" fill="#0F172A"/>
+            <circle cx="20" cy="14.5" r="2.2" fill="#0F172A"/>
+            <path d="M12.5 19.5C13.6 21.1 18.4 21.1 19.5 19.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <a href="#home" class="nav-pill-link active" data-section="home">Home</a>
+        <a href="#about" class="nav-pill-link" data-section="about">About</a>
+        <a href="#portfolio" class="nav-pill-link" data-section="portfolio">Portfolio</a>
+        <a href="#contact" class="nav-pill-link" data-section="contact">Contact</a>
+    </nav>
+</div>
+
+<header id="home" class="hero-section">
+    <div class="hero-bg-layer">
+        <img src="/images/hero-bg.jpg" alt="Background Gunung" class="hero-bg-img" onerror="this.style.display='none'; var s=document.getElementById('heroFallbackSvg'); if(s) s.style.display='block';">
+    </div>
+    <svg id="heroFallbackSvg" class="hero-mountain-svg" style="display:none;" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 320 L180 210 L350 280 L560 120 L740 165 L950 95 L1180 215 L1440 140 L1440 500 L0 500 Z" fill="rgba(22, 42, 58, 0.78)"/>
+        <path d="M0 380 L230 270 L460 350 L720 185 L910 260 L1140 175 L1440 290 L1440 500 L0 500 Z" fill="rgba(10, 20, 32, 0.94)"/>
+    </svg>
+    <div class="hero-aurora" aria-hidden="true">
+        <span></span><span></span><span></span>
+    </div>
+    <canvas id="heroParticles" aria-hidden="true"></canvas>
+    <div class="hero-mountain-silhouette"></div>
+
+    <div class="hero-overlay-content">
+        <div class="hero-caption">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span th:text="${profile.prodi}">Teknologi Rekayasa Perangkat Lunak</span> &bull;
+            <span class="font-mono" th:text="${profile.nim}">202515029</span>
+        </div>
+        <h1 class="hero-name-gradient" th:text="${profile.nama}">Irsan Pujangga</h1>
+        <div class="hero-typed-line">
+            <span id="typedText">Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak</span><span class="typed-cursor">|</span>
+        </div>
+        <div class="hero-cta-group">
+            <a href="#portfolio" class="btn-royal">
+                <i class="bi bi-rocket-takeoff-fill"></i> Jelajahi Proyek
+            </a>
+            <a href="#contact" class="btn-glass">
+                <i class="bi bi-chat-dots-fill"></i> Hubungi Saya
+            </a>
+        </div>
+        <a href="#about" class="scroll-cue" aria-label="Scroll ke bagian About">
+            <div class="mouse-pill"><span></span></div>
+            <span>Scroll untuk menjelajah</span>
+        </a>
+    </div>
+</header>
+
+<div class="tech-marquee-wrap" aria-label="Teknologi yang digunakan">
+    <div class="tech-marquee-track">
+        <span class="tech-chip"><i class="bi bi-cup-hot-fill"></i> Java 21</span>
+        <span class="tech-chip"><i class="bi bi-layers-fill"></i> Spring Boot</span>
+        <span class="tech-chip"><i class="bi bi-code-slash"></i> Thymeleaf</span>
+        <span class="tech-chip"><i class="bi bi-braces"></i> REST API</span>
+        <span class="tech-chip"><i class="bi bi-palette-fill"></i> Bootstrap 5</span>
+        <span class="tech-chip"><i class="bi bi-globe2"></i> HTML5 &amp; CSS3</span>
+        <span class="tech-chip"><i class="bi bi-terminal-fill"></i> JavaScript</span>
+        <span class="tech-chip"><i class="bi bi-git"></i> Git &amp; GitHub</span>
+        <span class="tech-chip"><i class="bi bi-lightning-charge-fill"></i> HTTPie</span>
+        <span class="tech-chip"><i class="bi bi-cup-hot-fill"></i> Java 21</span>
+        <span class="tech-chip"><i class="bi bi-layers-fill"></i> Spring Boot</span>
+        <span class="tech-chip"><i class="bi bi-code-slash"></i> Thymeleaf</span>
+        <span class="tech-chip"><i class="bi bi-braces"></i> REST API</span>
+        <span class="tech-chip"><i class="bi bi-palette-fill"></i> Bootstrap 5</span>
+        <span class="tech-chip"><i class="bi bi-globe2"></i> HTML5 &amp; CSS3</span>
+        <span class="tech-chip"><i class="bi bi-terminal-fill"></i> JavaScript</span>
+        <span class="tech-chip"><i class="bi bi-git"></i> Git &amp; GitHub</span>
+        <span class="tech-chip"><i class="bi bi-lightning-charge-fill"></i> HTTPie</span>
+    </div>
+</div>
+
+<section id="about" class="about-section topo-dark">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-eyebrow eyebrow-dark"><i class="bi bi-person-badge-fill"></i> Profil Singkat</span>
+            <h2 class="section-heading-dark">About Me</h2>
+        </div>
+
+        <div class="row align-items-center g-4 g-lg-5 mb-5">
+            <div class="col-lg-4 text-center text-lg-start order-2 order-lg-1 reveal">
+                <div class="hi-label">Hi, I'm</div>
+                <h3 class="about-name" th:text="${profile.nama}">Irsan Pujangga</h3>
+                <div class="about-meta">
+                    <span class="font-mono" th:text="'NIM: ' + ${profile.nim}">NIM: 202515029</span> &bull;
+                    <span th:text="${profile.prodi}">Teknologi Rekayasa Perangkat Lunak</span>
+                </div>
+                <a th:href="${profile.github}" target="_blank" rel="noopener" class="btn-royal">
+                    <i class="bi bi-github"></i> View GitHub
+                </a>
+            </div>
+
+            <div class="col-lg-4 text-center order-1 order-lg-2 reveal">
+                <div class="portrait-wrap">
+                    <div class="portrait-aura" aria-hidden="true"></div>
+                    <span class="float-badge top-left"><i class="bi bi-code-slash"></i> TRPL Dev</span>
+                    <img th:src="@{${profile.foto}}" alt="Foto Profil" class="portrait-img">
+                    <span class="float-badge bottom-right"><i class="bi bi-award-fill"></i> BPDPKS Scholar</span>
+                </div>
+            </div>
+
+            <div class="col-lg-4 text-center text-lg-start order-3 reveal">
+                <p class="about-desc" th:text="${profile.deskripsi}">Deskripsi singkat mahasiswa</p>
+                <a href="#portfolio" class="btn-royal">
+                    <i class="bi bi-layers-fill"></i> View Projects
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-4 pt-3">
+            <div class="col-lg-6 reveal">
+                <h3 class="sub-title-dark"><i class="bi bi-mortarboard-fill text-primary me-2"></i>Education</h3>
+                <div class="edu-timeline">
+                    <div class="edu-item" th:each="edu, stat : ${profile.pendidikan}">
+                        <span class="edu-num" th:text="${stat.count}">1</span>
+                        <div class="fw-semibold text-white" th:text="${edu}">Nama Institusi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal">
+                <h3 class="sub-title-dark"><i class="bi bi-lightning-charge-fill text-primary me-2"></i>Skills</h3>
+                <div class="d-flex flex-column gap-3">
+                    <div class="skill-card-dark spotlight-card" th:each="skill : ${skills}">
+                        <div class="d-flex align-items-center gap-3 position-relative z-1">
+                            <span class="skill-icon-box"><i class="bi bi-code-slash skill-auto-icon" th:data-skill="${skill.nama}"></i></span>
+                            <span class="fw-semibold text-white" th:text="${skill.nama}">Java</span>
+                        </div>
+                        <span class="level-pill" th:text="${skill.tingkat}">Menengah</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="portfolio-section topo-light">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-eyebrow eyebrow-light"><i class="bi bi-stars"></i> Karya &amp; Pencapaian</span>
+            <h2 class="section-heading-light">Portofolio</h2>
+        </div>
+
+        <div class="tab-switcher-card reveal" role="tablist">
+            <button type="button" class="switch-tab-btn active" data-tab="tabProjects">
+                <i class="bi bi-code-slash"></i>
+                <span>Projects</span>
+            </button>
+            <button type="button" class="switch-tab-btn" data-tab="tabSkills">
+                <i class="bi bi-award-fill"></i>
+                <span>Skills</span>
+            </button>
+            <button type="button" class="switch-tab-btn" data-tab="tabCertificates">
+                <i class="bi bi-patch-check-fill"></i>
+                <span>Certificates</span>
+            </button>
+            <button type="button" class="switch-tab-btn" data-tab="tabInfo">
+                <i class="bi bi-trophy-fill"></i>
+                <span>Info</span>
+            </button>
+        </div>
+
+        <div id="tabProjects" class="tab-pane-custom active reveal">
+            <div class="carousel-wrapper">
+                <button type="button" class="carousel-btn prev" id="carouselPrev" aria-label="Proyek sebelumnya">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <div class="project-track" id="projectTrack">
+                    <article class="project-card-light tilt-card" th:each="project : ${projects}">
+                        <div class="project-preview">
+                            <div class="preview-topbar">
+                                <div class="preview-dots"><span></span><span></span><span></span></div>
+                                <span class="preview-badge" th:text="'#' + ${project.id}">#1</span>
+                            </div>
+                            <div class="preview-title-mock" th:text="${project.judul}">Judul Proyek</div>
+                            <div class="preview-tech-mock" th:text="'$ stack: ' + ${project.teknologi}">$ stack: Teknologi</div>
+                        </div>
+                        <div class="project-body">
+                            <h5 th:text="${project.judul}">Judul Proyek</h5>
+                            <p th:text="${project.deskripsi}">Deskripsi singkat proyek</p>
+                            <div>
+                                <button type="button" class="btn-royal py-2 px-3 project-detail-btn"
+                                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                                        th:data-id="${project.id}"
+                                        th:data-judul="${project.judul}"
+                                        th:data-deskripsi="${project.deskripsi}"
+                                        th:data-teknologi="${project.teknologi}">
+                                    Details <i class="bi bi-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <button type="button" class="carousel-btn next" id="carouselNext" aria-label="Proyek berikutnya">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            <div class="carousel-dots" id="carouselDots" aria-label="Indikator slide proyek"></div>
+        </div>
+
+        <div id="tabSkills" class="tab-pane-custom">
+            <div class="row g-3 justify-content-center">
+                <div class="col-md-6 col-lg-4" th:each="skill : ${skills}">
+                    <div class="light-card-panel h-100 d-flex justify-content-between align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <span class="skill-icon-box text-primary bg-primary bg-opacity-10 border-primary border-opacity-25">
+                                <i class="bi bi-code-slash skill-auto-icon" th:data-skill="${skill.nama}"></i>
+                            </span>
+                            <div>
+                                <h6 class="fw-bold text-dark mb-0" th:text="${skill.nama}">Java</h6>
+                                <small class="text-secondary">Penguasaan</small>
+                            </div>
+                        </div>
+                        <span class="badge rounded-pill text-bg-primary px-3 py-2" th:text="${skill.tingkat}">Menengah</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tabCertificates" class="tab-pane-custom">
+            <div class="alert alert-info text-center rounded-4 border-0 shadow-sm"
+                 th:if="${certificates == null or #lists.isEmpty(certificates)}">
+                Belum ada data sertifikat yang dikirim dari <code>PageController.java</code>. Pastikan <code>model.addAttribute("certificates", ...)</code> sudah aktif dan server sudah di-restart.
+            </div>
+            <div class="row g-4 justify-content-center" th:if="${certificates != null and !#lists.isEmpty(certificates)}">
+                <div class="col-md-6 col-lg-4 col-cert" th:each="cert : ${certificates}">
+                    <article class="cert-card">
+                        <div class="cert-thumb">
+                            <img th:if="${cert.gambar != null and !#strings.isEmpty(cert.gambar)}"
+                                 th:src="@{${cert.gambar}}" th:alt="${cert.judul}" class="cert-img"
+                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <div class="cert-fallback"
+                                 th:style="${cert.gambar != null and !#strings.isEmpty(cert.gambar)} ? 'display:none;' : 'display:flex;'">
+                                <i class="bi bi-patch-check-fill"></i>
+                                <span>Sertifikat Terverifikasi</span>
+                            </div>
+                            <span class="cert-year-badge" th:text="${cert.tahun}">2026</span>
+                        </div>
+                        <div class="cert-body">
+                            <div class="mb-2"><span class="cert-issuer" th:text="${cert.penerbit}">Penerbit</span></div>
+                            <h5 th:text="${cert.judul}">Judul Sertifikat</h5>
+                            <p class="cert-desc" th:text="${cert.deskripsi}">Deskripsi singkat sertifikat</p>
+                            <div class="d-flex flex-wrap gap-2 mt-auto">
+                                <button type="button" class="btn-royal py-2 px-3 cert-detail-btn"
+                                        data-bs-toggle="modal" data-bs-target="#certModal"
+                                        th:data-judul="${cert.judul}" th:data-penerbit="${cert.penerbit}"
+                                        th:data-tahun="${cert.tahun}" th:data-deskripsi="${cert.deskripsi}"
+                                        th:data-gambar="${cert.gambar}" th:data-kredensial="${cert.kredensial}">
+                                    <i class="bi bi-eye-fill"></i> Lihat
+                                </button>
+                                <a th:if="${cert.kredensial != null and !#strings.isEmpty(cert.kredensial)}"
+                                   th:href="${cert.kredensial}" target="_blank" rel="noopener"
+                                   class="btn btn-outline-primary rounded-3 py-2 px-3 fw-semibold" aria-label="Buka kredensial">
+                                    <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <div id="tabInfo" class="tab-pane-custom">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-5">
+                    <div class="light-card-panel h-100">
+                        <span class="badge text-bg-primary mb-2"><i class="bi bi-award-fill me-1"></i>Beasiswa</span>
+                        <h5 class="fw-bold text-dark">Penerima Beasiswa BPDPKS</h5>
+                        <p class="text-secondary mb-0">Studi D4 Teknologi Rekayasa Perangkat Lunak di Politeknik Kelapa Sawit Citra Widya Edukasi dengan dukungan penuh dari BPDPKS.</p>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="light-card-panel h-100">
+                        <span class="badge text-bg-primary mb-2"><i class="bi bi-person-vcard-fill me-1"></i>Identitas</span>
+                        <h5 class="fw-bold text-dark" th:text="${profile.nama}">Irsan Pujangga</h5>
+                        <p class="text-secondary mb-1"><strong>NIM:</strong> <span class="font-mono" th:text="${profile.nim}">202515029</span></p>
+                        <p class="text-secondary mb-0"><strong>Program Studi:</strong> <span th:text="${profile.prodi}">Teknologi Rekayasa Perangkat Lunak</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact-section topo-dark">
+    <div class="container">
+        <div class="text-center reveal">
+            <span class="section-eyebrow eyebrow-dark"><i class="bi bi-send-fill"></i> Terhubung</span>
+            <h2 class="section-heading-dark">Contact</h2>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-5 reveal">
+                <div class="contact-card-dark h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="fw-bold text-white mb-2">Mari Berkolaborasi</h4>
+                        <p class="text-secondary mb-4">Kirim pesan langsung melalui formulir atau hubungi saya lewat email dan GitHub.</p>
+                        <div class="contact-item-box">
+                            <div class="overflow-hidden">
+                                <div class="small text-secondary mb-1"><i class="bi bi-envelope-fill text-primary me-2"></i>Email</div>
+                                <a th:href="'mailto:' + ${profile.email}" class="text-white text-decoration-none fw-semibold text-break" th:text="${profile.email}">email</a>
+                            </div>
+                            <button type="button" class="copy-mini-btn" id="copyEmailBtn" th:data-email="${profile.email}">
+                                <i class="bi bi-clipboard"></i> Salin
+                            </button>
+                        </div>
+                        <div class="contact-item-box">
+                            <div class="overflow-hidden">
+                                <div class="small text-secondary mb-1"><i class="bi bi-github text-primary me-2"></i>GitHub</div>
+                                <a th:href="${profile.github}" target="_blank" rel="noopener" class="text-info text-decoration-none fw-semibold text-break" th:text="${profile.github}">github</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="terminal-status-box">
+                        <div>&gt; endpoint: <span class="text-white">POST /api/contact</span></div>
+                        <div>&gt; status: <span class="text-success">200 READY</span><span class="typed-cursor">_</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 reveal">
+                <div class="contact-card-dark">
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="nama" class="form-label text-light fw-semibold">Nama</label>
+                            <input type="text" id="nama" class="form-control form-control-dark" placeholder="Masukkan nama Anda" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label text-light fw-semibold">Email</label>
+                            <input type="email" id="email" class="form-control form-control-dark" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="pesan" class="form-label text-light fw-semibold">Pesan</label>
+                            <textarea id="pesan" rows="4" class="form-control form-control-dark" placeholder="Tulis pesan Anda..." required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn-royal w-100 justify-content-center">
+                            <i class="bi bi-send-fill"></i> <span>Kirim Pesan</span>
+                        </button>
+                        <div id="formStatus" class="mt-3 small"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer text-center py-4">
+    <small>&copy; 2026 <span class="text-white fw-semibold" th:text="${profile.nama}">Irsan Pujangga</span> &bull; Dibuat dengan Spring Boot &amp; Thymeleaf.</small>
+</footer>
+
+<button type="button" class="back-to-top" id="backToTop" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
+<div class="toast-notify" id="toastNotify" role="status" aria-live="polite"></div>
+
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div class="p-4 text-white" style="background: linear-gradient(135deg, #0f172a, #1d4ed8, #7c3aed);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge rounded-pill bg-white bg-opacity-25 font-mono" id="modalProjectId">#1</span>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <h4 class="fw-bold mb-0" id="modalProjectTitle">Judul Proyek</h4>
+            </div>
+            <div class="modal-body p-4 bg-white">
+                <p class="text-secondary mb-3" id="modalProjectDesc">Deskripsi</p>
+                <div class="p-3 rounded-3 bg-light border">
+                    <div class="small text-secondary fw-semibold mb-1"><i class="bi bi-cpu-fill text-primary me-1"></i> Teknologi yang digunakan</div>
+                    <div class="fw-bold text-primary font-mono" id="modalProjectTech">Teknologi</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="certModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div class="p-4 text-white" style="background: linear-gradient(135deg, #0f172a, #1d4ed8, #7c3aed);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge rounded-pill bg-white bg-opacity-25" id="modalCertMeta">Penerbit &bull; 2026</span>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <h4 class="fw-bold mb-0" id="modalCertTitle">Judul Sertifikat</h4>
+            </div>
+            <div class="modal-body p-4 bg-white">
+                <div class="cert-modal-preview mb-3">
+                    <img id="modalCertImg" src="" alt="Preview Sertifikat" class="img-fluid rounded-3 d-none">
+                    <div id="modalCertFallback" class="cert-modal-fallback rounded-3">
+                        <i class="bi bi-patch-check-fill"></i>
+                        <div class="fw-bold mt-2">Belum ada file gambar sertifikat</div>
+                        <small>Simpan gambar di <code>static/images/sertifikat/</code> agar tampil di sini.</small>
+                    </div>
+                </div>
+                <p class="text-secondary mb-3" id="modalCertDesc">Deskripsi sertifikat</p>
+                <a id="modalCertLink" href="#" target="_blank" rel="noopener" class="btn-royal d-none">
+                    <i class="bi bi-box-arrow-up-right"></i> Cek Kredensial
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:inline="none">
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+    const nav = document.getElementById('floatingNav');
+    const links = Array.from(document.querySelectorAll('.nav-pill-link'));
+    const activeBg = document.getElementById('navActiveBg');
+    const mascot = document.getElementById('navMascot');
+    const sections = links.map(link => document.getElementById(link.dataset.section));
+    const heroBg = document.querySelector('.hero-bg-layer');
+    const heroMountain = document.getElementById('heroFallbackSvg');
+    const heroContent = document.querySelector('.hero-overlay-content');
+    const scrollProgress = document.getElementById('scrollProgress');
+    const backToTop = document.getElementById('backToTop');
+    const toastNotify = document.getElementById('toastNotify');
+
+    function showToast(msg) {
+        toastNotify.textContent = msg;
+        toastNotify.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastNotify.classList.remove('show'), 2400);
+    }
+
+    function updateNavIndicator(activeLink) {
+        if (!activeLink) return;
+        links.forEach(l => l.classList.remove('active'));
+        activeLink.classList.add('active');
+        activeBg.style.left = activeLink.offsetLeft + 'px';
+        activeBg.style.width = activeLink.offsetWidth + 'px';
+        mascot.style.left = (activeLink.offsetLeft + activeLink.offsetWidth / 2) + 'px';
+    }
+
+    function handleScroll() {
+        const y = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        if (docHeight > 0) scrollProgress.style.width = Math.min(100, (y / docHeight) * 100) + '%';
+        backToTop.classList.toggle('show', y > 420);
+
+        const scrollPos = y + 180;
+        let current = links[0];
+        for (let i = 0; i < sections.length; i++) {
+            const sec = sections[i];
+            if (sec && sec.offsetTop <= scrollPos) current = links[i];
+        }
+        updateNavIndicator(current);
+        nav.classList.toggle('light-mode', current.dataset.section === 'portfolio');
+
+        if (!prefersReduced && y <= window.innerHeight * 1.2) {
+            if (heroBg) heroBg.style.transform = `translateY(${y * 0.32}px)`;
+            if (heroMountain) heroMountain.style.transform = `translateY(${y * 0.16}px)`;
+            if (heroContent) {
+                heroContent.style.transform = `translateY(${y * 0.2}px)`;
+                heroContent.style.opacity = Math.max(0, 1 - y / 560);
+            }
+        }
+    }
+
+    links.forEach(link => link.addEventListener('click', () => updateNavIndicator(link)));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', () => updateNavIndicator(document.querySelector('.nav-pill-link.active')));
+    window.addEventListener('load', handleScroll);
+    document.addEventListener('DOMContentLoaded', handleScroll);
+
+    if (!isTouch && !prefersReduced) {
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.opacity = '1';
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        }, { passive: true });
+        document.addEventListener('mouseleave', () => { cursorGlow.style.opacity = '0'; });
+
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+                card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+            });
+        });
+
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(900px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg) translateY(-6px)`;
+            });
+            card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+        });
+    }
+
+    const typedEl = document.getElementById('typedText');
+    const roles = [
+        'Mahasiswa D4 Teknologi Rekayasa Perangkat Lunak',
+        'Java 21 & Spring Boot Developer',
+        'Backend & REST API Enthusiast',
+        'Penerima Beasiswa BPDPKS'
+    ];
+    if (typedEl && !prefersReduced) {
+        let roleIdx = 0, charIdx = roles[0].length, deleting = true;
+        function typeTick() {
+            const word = roles[roleIdx];
+            if (deleting) {
+                charIdx--;
+                typedEl.textContent = word.slice(0, charIdx);
+                if (charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; setTimeout(typeTick, 350); return; }
+                setTimeout(typeTick, 32);
+            } else {
+                charIdx++;
+                typedEl.textContent = word.slice(0, charIdx);
+                if (charIdx === word.length) { deleting = true; setTimeout(typeTick, 1900); return; }
+                setTimeout(typeTick, 55);
+            }
+        }
+        setTimeout(typeTick, 1600);
+    }
+
+    const canvas = document.getElementById('heroParticles');
+    const heroSection = document.getElementById('home');
+    if (canvas && !prefersReduced) {
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const mouse = { x: -999, y: -999 };
+        const count = window.innerWidth < 640 ? 28 : 54;
+        const particles = [];
+
+        function resizeCanvas() {
+            w = canvas.width = heroSection.offsetWidth;
+            h = canvas.height = heroSection.offsetHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        for (let i = 0; i < count; i++) {
+            particles.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.2 + 0.8, vx: (Math.random() - 0.5) * 0.45, vy: -Math.random() * 0.4 - 0.12, a: Math.random() * 0.55 + 0.25 });
+        }
+
+        heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+        }, { passive: true });
+        heroSection.addEventListener('mouseleave', () => { mouse.x = -999; mouse.y = -999; });
+
+        function drawParticles() {
+            ctx.clearRect(0, 0, w, h);
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+                const dx = p.x - mouse.x, dy = p.y - mouse.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 110 && dist > 0) { p.x += (dx / dist) * 1.4; p.y += (dy / dist) * 1.4; }
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+                if (p.x < -10) p.x = w + 10;
+                if (p.x > w + 10) p.x = -10;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(186, 230, 253, ${p.a})`;
+                ctx.shadowBlur = 10; ctx.shadowColor = '#60a5fa'; ctx.fill();
+            }
+            ctx.shadowBlur = 0;
+            requestAnimationFrame(drawParticles);
+        }
+        drawParticles();
+    }
+
+    document.querySelectorAll('.skill-auto-icon').forEach(el => {
+        const name = (el.dataset.skill || '').toLowerCase();
+        let cls = 'bi-code-slash';
+        if (name.includes('java') && !name.includes('script')) cls = 'bi-cup-hot-fill';
+        else if (name.includes('spring')) cls = 'bi-layers-fill';
+        else if (name.includes('javascript') || name.includes('js')) cls = 'bi-terminal-fill';
+        else if (name.includes('html') || name.includes('web')) cls = 'bi-globe2';
+        else if (name.includes('css') || name.includes('bootstrap') || name.includes('ui')) cls = 'bi-palette-fill';
+        else if (name.includes('sql') || name.includes('data')) cls = 'bi-database-fill';
+        else if (name.includes('git')) cls = 'bi-git';
+        else if (name.includes('api') || name.includes('rest')) cls = 'bi-braces';
+        el.className = 'bi ' + cls + ' skill-auto-icon';
+    });
+
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !prefersReduced) {
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+            });
+        }, { threshold: 0.02, rootMargin: '0px 0px -10px 0px' });
+        revealEls.forEach(el => {
+            if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-visible');
+            else io.observe(el);
+        });
+    } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+    }
+
+    const tabBtns = document.querySelectorAll('.switch-tab-btn');
+    const tabPanes = document.querySelectorAll('.tab-pane-custom');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabPanes.forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+    });
+
+    const track = document.getElementById('projectTrack');
+    const dotsWrap = document.getElementById('carouselDots');
+    if (track && dotsWrap) {
+        const cards = Array.from(track.querySelectorAll('.project-card-light'));
+        cards.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button'; dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', 'Lihat proyek ' + (idx + 1));
+            dot.addEventListener('click', () => track.scrollTo({ left: idx * 364, behavior: 'smooth' }));
+            dotsWrap.appendChild(dot);
+        });
+        track.addEventListener('scroll', () => {
+            const activeIdx = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / 364)));
+            dotsWrap.querySelectorAll('.carousel-dot').forEach((d, i) => d.classList.toggle('active', i === activeIdx));
+        }, { passive: true });
+        document.getElementById('carouselPrev').addEventListener('click', () => track.scrollBy({ left: -364, behavior: 'smooth' }));
+        document.getElementById('carouselNext').addEventListener('click', () => track.scrollBy({ left: 364, behavior: 'smooth' }));
+    }
+
+    const projectModalEl = document.getElementById('projectModal');
+    if (projectModalEl) {
+        projectModalEl.addEventListener('show.bs.modal', (event) => {
+            const btn = event.relatedTarget;
+            document.getElementById('modalProjectId').textContent = 'Proyek #' + btn.dataset.id;
+            document.getElementById('modalProjectTitle').textContent = btn.dataset.judul;
+            document.getElementById('modalProjectDesc').textContent = btn.dataset.deskripsi;
+            document.getElementById('modalProjectTech').textContent = btn.dataset.teknologi;
+        });
+    }
+
+    const certModalEl = document.getElementById('certModal');
+    if (certModalEl) {
+        certModalEl.addEventListener('show.bs.modal', (event) => {
+            const btn = event.relatedTarget;
+            document.getElementById('modalCertTitle').textContent = btn.dataset.judul || 'Sertifikat';
+            document.getElementById('modalCertMeta').textContent = [btn.dataset.penerbit, btn.dataset.tahun].filter(Boolean).join(' • ');
+            document.getElementById('modalCertDesc').textContent = btn.dataset.deskripsi || '';
+            const gambar = (btn.dataset.gambar || '').trim();
+            const kredensial = (btn.dataset.kredensial || '').trim();
+            const imgEl = document.getElementById('modalCertImg');
+            const fallbackEl = document.getElementById('modalCertFallback');
+            imgEl.classList.add('d-none');
+            fallbackEl.classList.remove('d-none');
+            if (gambar) {
+                imgEl.onload = () => { imgEl.classList.remove('d-none'); fallbackEl.classList.add('d-none'); };
+                imgEl.onerror = () => { imgEl.classList.add('d-none'); fallbackEl.classList.remove('d-none'); };
+                imgEl.alt = btn.dataset.judul || 'Sertifikat';
+                imgEl.src = gambar;
+            } else { imgEl.removeAttribute('src'); }
+            const linkEl = document.getElementById('modalCertLink');
+            if (kredensial) { linkEl.href = kredensial; linkEl.classList.remove('d-none'); }
+            else { linkEl.href = '#'; linkEl.classList.add('d-none'); }
+        });
+    }
+
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', async () => {
+            const emailVal = copyEmailBtn.dataset.email || '';
+            try { await navigator.clipboard.writeText(emailVal); showToast('Email berhasil disalin!'); }
+            catch (err) {
+                const tmp = document.createElement('textarea'); tmp.value = emailVal;
+                document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp);
+                showToast('Email berhasil disalin!');
+            }
+        });
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const statusEl = document.getElementById('formStatus');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnLabel = submitBtn.querySelector('span');
+        const payload = {
+            nama: document.getElementById('nama').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            pesan: document.getElementById('pesan').value.trim()
+        };
+        submitBtn.disabled = true; btnLabel.textContent = 'Mengirim...'; statusEl.textContent = '';
+        try {
+            const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            if (res.ok) {
+                statusEl.className = 'mt-3 small text-success fw-semibold';
+                statusEl.textContent = 'Pesan berhasil dikirim!';
+                showToast('Pesan terkirim ke server!'); this.reset();
+            } else {
+                statusEl.className = 'mt-3 small text-danger fw-semibold';
+                statusEl.textContent = 'Gagal mengirim pesan. Periksa kembali nama, email, dan pesan Anda.';
+            }
+        } catch (err) {
+            statusEl.className = 'mt-3 small text-danger fw-semibold';
+            statusEl.textContent = 'Tidak dapat terhubung ke server.';
+        } finally {
+            submitBtn.disabled = false; btnLabel.textContent = 'Kirim Pesan';
+        }
+    });
+</script>
+</body>
+</html>

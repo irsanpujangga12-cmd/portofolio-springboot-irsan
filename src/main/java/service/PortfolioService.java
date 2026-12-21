@@ -1,6 +1,7 @@
 package service;
 
 import model.*;
+import model.ContactMessageRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -12,10 +13,12 @@ public class PortfolioService {
     private final Profile profile;
     private final List<Skill> skills = new ArrayList<>();
     private final List<Project> projects = new ArrayList<>();
-    private final List<ContactMessage> messages = new ArrayList<>();
+    private final ContactMessageRepository contactMessageRepository;
     private Long nextProjectId = 1L;
 
-    public PortfolioService() {
+    public PortfolioService(ContactMessageRepository contactMessageRepository) {
+        this.contactMessageRepository = contactMessageRepository;
+
         // 1. Data Profil Irsan Pujangga
         this.profile = new Profile(
                 "Irsan Pujangga",
@@ -83,8 +86,11 @@ public class PortfolioService {
     }
 
     public ContactMessage saveMessage(ContactMessage message) {
-        messages.add(message);
-        return message;
+        return contactMessageRepository.save(message);
+    }
+
+    public List<ContactMessage> getAllMessages() {
+        return contactMessageRepository.findAll();
     }
 
     public java.util.List<Certificate> getCertificates() {
@@ -135,6 +141,5 @@ public class PortfolioService {
                 "Tahun kedua mengikuti nettas dan tahun sekarang saya menjadi panitia."
             )
         );
-    
     }
 }

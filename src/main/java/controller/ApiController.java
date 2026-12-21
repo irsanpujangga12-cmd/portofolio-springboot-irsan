@@ -61,6 +61,11 @@ public class ApiController {
         return ResponseEntity.notFound().build();
     }
 
+    @GetMapping("/contact")
+    public ResponseEntity<List<ContactMessage>> getMessages() {
+        return ResponseEntity.ok(service.getAllMessages());
+    }
+
     @PostMapping("/contact")
     public ResponseEntity<ContactMessage> sendContact(@Valid @RequestBody ContactMessage message) {
         ContactMessage saved = service.saveMessage(message);

@@ -130,7 +130,7 @@ public class PortfolioService {
                 "CERTIFICATE NETTAS",
                 "HIMA PRODI TRPL",
                 "2026",
-                "/images/sertifikat/sertifikat-5.jpelg",
+                "/images/sertifikat/sertifikat-5.jpeg",
                 "",
                 "Tahun kedua mengikuti nettas dan tahun sekarang saya menjadi panitia."
             )

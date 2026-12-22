@@ -700,16 +700,110 @@
         revealEls.forEach(el => el.classList.add('is-visible'));
     }
 
+    // --- Tab Portofolio + Hash Sub-Routing (#portfolio/project, /skills, /certificates, /info) ---
+    const TAB_TO_SLUG = {
+        tabProjects: 'project',
+        tabSkills: 'skills',
+        tabCertificates: 'certificates',
+        tabInfo: 'info'
+    };
+
+    const SLUG_TO_TAB = {
+        project: 'tabProjects',
+        projects: 'tabProjects',
+        skills: 'tabSkills',
+        skill: 'tabSkills',
+        certificates: 'tabCertificates',
+        certificate: 'tabCertificates',
+        info: 'tabInfo'
+    };
+
     const tabBtns = document.querySelectorAll('.switch-tab-btn');
     const tabPanes = document.querySelectorAll('.tab-pane-custom');
+    let currentPortfolioTab = 'tabProjects';
+
+    function activatePortfolioTab(tabId) {
+        const targetId = TAB_TO_SLUG[tabId] ? tabId : 'tabProjects';
+        currentPortfolioTab = targetId;
+        tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === targetId));
+        tabPanes.forEach(p => {
+            const isActive = p.id === targetId;
+            p.classList.toggle('active', isActive);
+            if (isActive && p.classList.contains('reveal')) {
+                p.classList.add('is-visible');
+            }
+        });
+    }
+
+    function scrollToPortfolioIfNeeded(force) {
+        const portfolioSec = document.getElementById('portfolio');
+        if (!portfolioSec) return;
+        const rect = portfolioSec.getBoundingClientRect();
+        const isOutOfView = rect.top > window.innerHeight * 0.8 || rect.bottom < 100;
+        if (force || isOutOfView) {
+            portfolioSec.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+        }
+    }
+
     tabBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-            tabBtns.forEach(b => b.classList.remove('active'));
-            tabPanes.forEach(p => p.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById(btn.dataset.tab).classList.add('active');
+            const tabId = btn.dataset.tab;
+            activatePortfolioTab(tabId);
+            const newHash = `#portfolio/${TAB_TO_SLUG[tabId] || 'project'}`;
+            if (window.location.hash.toLowerCase() !== newHash) {
+                history.pushState(null, '', newHash);
+            }
         });
     });
+
+    document.querySelectorAll('a[href="#portfolio"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+            e.preventDefault();
+            const isNav = anchor.classList.contains('nav-pill-link');
+            const targetTabId = isNav ? currentPortfolioTab : 'tabProjects';
+            activatePortfolioTab(targetTabId);
+
+            const newHash = `#portfolio/${TAB_TO_SLUG[targetTabId] || 'project'}`;
+            if (window.location.hash.toLowerCase() !== newHash) {
+                history.pushState(null, '', newHash);
+            }
+
+            scrollToPortfolioIfNeeded(true);
+            const navPortfolio = links.find(l => l.dataset.section === 'portfolio');
+            if (navPortfolio) updateNavIndicator(navPortfolio);
+        });
+    });
+
+    function syncTabFromHash(forceScroll) {
+        const hash = window.location.hash.toLowerCase();
+
+        if (hash === '#portfolio') {
+            activatePortfolioTab('tabProjects');
+            history.replaceState(null, '', '#portfolio/project');
+            if (forceScroll) scrollToPortfolioIfNeeded(true);
+            return;
+        }
+
+        if (hash.startsWith('#portfolio/')) {
+            const rawSlug = hash.replace('#portfolio/', '').split('/')[0];
+            const targetTabId = SLUG_TO_TAB[rawSlug] || 'tabProjects';
+            const canonicalHash = `#portfolio/${TAB_TO_SLUG[targetTabId]}`;
+
+            activatePortfolioTab(targetTabId);
+            if (window.location.hash.toLowerCase() !== canonicalHash) {
+                history.replaceState(null, '', canonicalHash);
+            }
+            scrollToPortfolioIfNeeded(forceScroll);
+        }
+    }
+
+    const initialHash = window.location.hash.toLowerCase();
+    syncTabFromHash(false);
+    if (initialHash === '#portfolio' || initialHash.startsWith('#portfolio/')) {
+        window.addEventListener('load', () => syncTabFromHash(true));
+    }
+    window.addEventListener('hashchange', () => syncTabFromHash(false));
+    window.addEventListener('popstate', () => syncTabFromHash(false));
 
     const track = document.getElementById('projectTrack');
     const dotsWrap = document.getElementById('carouselDots');

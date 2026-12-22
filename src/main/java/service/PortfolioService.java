@@ -1,7 +1,6 @@
 package service;
 
 import model.*;
-import model.ContactMessageRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -12,11 +11,12 @@ import java.util.Optional;
 public class PortfolioService {
     private final Profile profile;
     private final List<Skill> skills = new ArrayList<>();
-    private final List<Project> projects = new ArrayList<>();
+    private final ProjectRepository projectRepository;
     private final ContactMessageRepository contactMessageRepository;
-    private Long nextProjectId = 1L;
 
-    public PortfolioService(ContactMessageRepository contactMessageRepository) {
+    public PortfolioService(ProjectRepository projectRepository,
+                            ContactMessageRepository contactMessageRepository) {
+        this.projectRepository = projectRepository;
         this.contactMessageRepository = contactMessageRepository;
 
         // 1. Data Profil Irsan Pujangga
@@ -43,46 +43,56 @@ public class PortfolioService {
         skills.add(new Skill("Spring Boot", "Pemula"));
         skills.add(new Skill("HTML & CSS", "Menengah"));
 
-        // 3. Data Proyek Awal (Minimal 3 - bisa diganti nanti)
-        projects.add(new Project(nextProjectId++,
-                "Web Portofolio Spring Boot",
-                "Website portofolio pribadi dengan Thymeleaf dan REST API untuk manajemen data proyek serta kontak.",
-                "Java, Spring Boot, Thymeleaf, Bootstrap"));
-        projects.add(new Project(nextProjectId++,
-                "Simulasi Jaringan",
-                "Perancangan topologi jaringan lokal dan routing antar gedung menggunakan Cisco Packet Tracer.",
-                "Cisco Packet Tracer, Networking"));
-        projects.add(new Project(nextProjectId++,
-                "Konfigurasi Manajemen Bandwidth",
-                "Pengaturan hotspot, firewall, dan pembagian bandwidth jaringan menggunakan router MikroTik.",
-                "MikroTik, Winbox"));
+        // 3. Data Proyek Awal (hanya diisi otomatis jika tabel projects masih kosong)
+        if (projectRepository.count() == 0) {
+            projectRepository.saveAll(List.of(
+                    new Project(null,
+                            "Web Portofolio Spring Boot",
+                            "Website portofolio pribadi dengan Thymeleaf dan REST API untuk manajemen data proyek serta kontak.",
+                            "Java, Spring Boot, Thymeleaf, Bootstrap"),
+                    new Project(null,
+                            "Simulasi Jaringan",
+                            "Perancangan topologi jaringan lokal dan routing antar gedung menggunakan Cisco Packet Tracer.",
+                            "Cisco Packet Tracer, Networking"),
+                    new Project(null,
+                            "Konfigurasi Manajemen Bandwidth",
+                            "Pengaturan hotspot, firewall, dan pembagian bandwidth jaringan menggunakan router MikroTik.",
+                            "MikroTik, Winbox")
+            ));
+        }
     }
 
     public Profile getProfile() { return profile; }
     public List<Skill> getSkills() { return skills; }
-    public List<Project> getAllProjects() { return projects; }
+
+    public List<Project> getAllProjects() {
+        return projectRepository.findAll();
+    }
 
     public Optional<Project> getProjectById(Long id) {
-        return projects.stream().filter(p -> p.getId().equals(id)).findFirst();
+        return projectRepository.findById(id);
     }
 
     public Project addProject(Project project) {
-        project.setId(nextProjectId++);
-        projects.add(project);
-        return project;
+        project.setId(null); // pastikan selalu dianggap INSERT data baru
+        return projectRepository.save(project);
     }
 
     public Optional<Project> updateProject(Long id, Project updated) {
-        return getProjectById(id).map(existing -> {
+        return projectRepository.findById(id).map(existing -> {
             existing.setJudul(updated.getJudul());
             existing.setDeskripsi(updated.getDeskripsi());
             existing.setTeknologi(updated.getTeknologi());
-            return existing;
+            return projectRepository.save(existing);
         });
     }
 
     public boolean deleteProject(Long id) {
-        return projects.removeIf(p -> p.getId().equals(id));
+        if (projectRepository.existsById(id)) {
+            projectRepository.deleteById(id);
+            return true;
+        }
+        return false;
     }
 
     public ContactMessage saveMessage(ContactMessage message) {
